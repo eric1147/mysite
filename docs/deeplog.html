@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>딥로그 기획서</title>
+<style>
+  @page { size:A4; margin:12mm 14mm; }
+  :root { --ink:#14262e; --sub:#50646c; --line:#d3dbde; --brand:#0e5a6b; --soft:#eaf3f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e4e9eb; color:var(--ink); font:15px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere; -webkit-text-size-adjust:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { max-width:920px; margin:32px auto; background:#fff; }
+  header { padding:44px 52px 36px; background:var(--brand); color:#fff; }
+  .label { display:inline-block; padding:3px 12px; border:1px solid rgba(255,255,255,.65); border-radius:4px; font-size:13px; font-weight:700; }
+  .name { margin:18px 0 0; font-size:44px; font-weight:800; line-height:1.15; }
+  .name small { margin-left:12px; font-size:18px; font-weight:500; opacity:.85; }
+  h1 { margin:12px 0 0; font-size:20px; font-weight:600; line-height:1.5; text-wrap:balance; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 28px; margin:24px 0 0; font-size:14px; }
+  .meta div { display:flex; gap:8px; }
+  .meta dt { opacity:.8; }
+  .meta dd { margin:0; font-weight:700; }
+  .body { padding:40px 52px 52px; display:grid; gap:40px; }
+  .body > section { min-width:0; }
+  h2 { display:flex; align-items:center; gap:10px; margin:0 0 12px; font-size:19px; line-height:1.35; color:var(--brand); }
+  .no { flex:none; min-width:28px; height:28px; padding:0 6px; border-radius:6px; background:var(--brand); color:#fff; font-size:15px; line-height:28px; text-align:center; }
+  p { margin:0; }
+  p + p { margin-top:8px; }
+  table { width:100%; border-collapse:collapse; border-top:2px solid var(--brand); }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  thead th { background:var(--soft); font-size:13px; white-space:nowrap; }
+  tbody th { width:172px; font-weight:700; }
+  tbody th small { display:block; font-weight:400; color:var(--sub); }
+  .order tbody th { width:64px; }
+  .tag, .state { display:inline-block; white-space:nowrap; font-size:13px; font-weight:700; }
+  .tag { padding:1px 10px; border-radius:4px; }
+  .must { background:var(--brand); color:#fff; }
+  .later { background:#fff; color:var(--sub); box-shadow:inset 0 0 0 1px #9fb0b6; }
+  .new { color:#a8480b; } .fix { color:#7a6200; } .ok { color:#20704a; }
+  .flow i { font-style:normal; color:var(--brand); font-weight:700; }
+  .note { margin-top:10px; font-size:13px; color:var(--sub); }
+  @media screen and (max-width:680px) {
+    .page { margin:0; }
+    header { padding:28px 20px 26px; }
+    .name { font-size:36px; }
+    .name small { font-size:16px; }
+    h1 { font-size:18px; }
+    .body { padding:28px 20px 40px; gap:34px; }
+    table, tbody, tr, tbody th, td { display:block; width:auto; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { padding:12px 0; border-bottom:1px solid var(--line); }
+    tbody th, .order tbody th { width:auto; padding:0 0 4px; border:0; font-size:16px; }
+    tbody th small { display:inline; margin-left:6px; }
+    td { padding:2px 0; border:0; }
+    .who td, .feat td { display:grid; grid-template-columns:5.2em minmax(0,1fr); gap:8px; }
+    .who td::before, .feat td::before { content:attr(data-label); font-size:13px; line-height:1.9; color:var(--sub); }
+    .who td { grid-template-columns:7.4em minmax(0,1fr); }
+    .feat .tag, .feat .state { justify-self:start; }
+    .order tr { display:grid; grid-template-columns:28px minmax(0,1fr); }
+  }
+  @media print {
+    body { background:#fff; font-size:12px; line-height:1.5; }
+    .page { max-width:none; margin:0; }
+    header { padding:18px 22px; } .name { margin-top:10px; font-size:30px; } h1 { font-size:16px; margin-top:6px; } .meta { margin-top:10px; font-size:12px; }
+    .body { display:block; padding:16px 0 0; } .body > section + section { margin-top:16px; }
+    th, td { padding:5px 8px; } tbody th { width:130px; }
+    tr { break-inside:avoid; } h2 { break-after:avoid; margin-bottom:6px; font-size:15px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <span class="label">기획서</span>
+    <p class="name">딥로그<small>DeepLog</small></p>
+    <h1>공공기관·시공업체·시민에게 하수관 개량공사의 전 과정을 데이터로 제공합니다</h1>
+    <dl class="meta"><div><dt>작성일</dt><dd>2026.12.23</dd></div><div><dt>작성자</dt><dd>이근호</dd></div></dl>
+  </header>
+  <div class="body">
+  <section>
+    <h2><span class="no">1</span>사이트 소개</h2>
+    <p>현장에서 올린 사진이 승인을 거쳐 작업 기록이 되고, 공공기관·시공업체·시민이 같은 지도에서 확인합니다. 기존 <b>개량공사.html</b>을 바탕으로, <b>라이브아이</b>처럼 지도와 등록 기록을 함께 보는 화면으로 넓혀 갑니다.</p>
+    <p><b>공개 범위</b>: 공공기관·시공업체·시민 구분 없이 모든 사람이 모든 작업을 볼 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">2</span>기획 배경</h2>
+    <p><b>현장의 진행 상황은 정확히 남기고, 시민은 QR로 쉽게 신고하는 사이트</b>를 만듭니다. 하수관 개량공사의 작업사진과 기록이 흩어져 있어 현황을 파악하기 어렵고, 시민이 불편을 알릴 곳도 마땅치 않습니다. 작업과 민원은 서로 다른 개념이므로, 딥로그는 <b>작업 관리</b>와 <b>민원 관리</b> 두 카테고리로 나누어 각각 관리합니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">3</span>누가 보나</h2>
+    <table class="who">
+      <thead><tr><th scope="col">대상</th><th scope="col">고민</th><th scope="col">딥로그에서 하는 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">공공기관</th><td data-label="고민">세부적이고 객관적인 데이터와 실시간 현황이 필요함</td><td data-label="딥로그에서 하는 일">사진·날짜·위치가 있는 기록과 공종율을 바로 확인</td></tr>
+        <tr><th scope="row">작업 승인자<small>시공업체</small></th><td data-label="고민">작업사진을 확인하고 승인해야 함</td><td data-label="딥로그에서 하는 일">승인을 기다리는 사진을 모아 보고 승인</td></tr>
+        <tr><th scope="row">현장 관리자<small>시공업체</small></th><td data-label="고민">작업 중 발견한 문제를 기록할 곳이 필요함</td><td data-label="딥로그에서 하는 일">사진을 올리면서 같은 위치에 문제점도 기록</td></tr>
+        <tr><th scope="row">작업자<small>시공업체</small></th><td data-label="고민">작업사진을 올려야 함</td><td data-label="딥로그에서 하는 일">휴대폰으로 사진을 올리고, 끝난 지점까지 기록</td></tr>
+        <tr><th scope="row">사무실<small>시공업체</small></th><td data-label="고민">세부 작업 현황을 쉽게 파악하고 싶음</td><td data-label="딥로그에서 하는 일">필터로 작업 개수를 확인하고 보고서류까지 내려받기</td></tr>
+        <tr><th scope="row">시민</th><td data-label="고민">우리 동네 작업을 보고, 불편을 알리고 싶음</td><td data-label="딥로그에서 하는 일">모든 작업을 지도에서 보고, 현장 QR로 민원을 신고</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">4</span>보여줄 것</h2>
+    <table class="">
+      <thead><tr><th scope="col">화면</th><th scope="col">보이는 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">첫 화면</th><td data-label="보이는 것">작업 지도</td></tr>
+        <tr><th scope="row">지점을 누르면</th><td data-label="보이는 것">상세정보 화면과 점검이력 탭</td></tr>
+        <tr><th scope="row">점검이력 탭을 누르면</th><td data-label="보이는 것">작업 데이터를 간단하게 보여주는 화면</td></tr>
+        <tr><th scope="row">한 번 더 누르면</th><td data-label="보이는 것">세부 작업 과정 (작업 전·중·후 사진)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">5</span>본 다음 할 일</h2>
+    <table class="">
+      <thead><tr><th scope="col">대상</th><th scope="col">할 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">시민</th><td data-label="할 일">현장에 붙은 QR로 접속해 민원을 신고 (QR은 나중에 부착)</td></tr>
+        <tr><th scope="row">공공기관</th><td data-label="할 일">진행 현황을 확인하고 보고서류를 내려받기</td></tr>
+        <tr><th scope="row">시공업체</th><td data-label="할 일">빠진 사진을 올리고, 승인을 기다리는 사진을 승인</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">6</span>핵심 기능</h2>
+    <table class="feat">
+      <thead><tr><th scope="col">기능</th><th scope="col">구분</th><th scope="col">내용</th><th scope="col">현재 상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">작업사진 보관</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">위치와 공종별로 사진을 모아 보관</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">작업날짜 확인</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">작업일과 승인 여부를 작업이력에 함께 표시</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">공종율 확인</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">전체와 공사구간별 공종율 표시</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">구간 중간 종료 기록</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">구간 중간에서 끝나면 지도에서 지점을 찍고 거리도 입력 (예: 50m 중 32m 완료, 18m 남음)</td><td data-label="현재 상태"><span class="state fix">시험 중</span></td></tr>
+        <tr><th scope="row">중단 위치 임시 표시</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">작업이 중간에 끊긴 곳을 지도에 도형으로 임시 표시해, 작업자가 글을 읽지 않고도 쉽게 파악</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">상세검색 필터</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">기간·지역·공종·승인 상태로 찾아 작업 개수와 현황 파악</td><td data-label="현재 상태"><span class="state fix">보완</span></td></tr>
+        <tr><th scope="row">민원신고 접수</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">시민이 위치·사진·내용을 직접 접수</td><td data-label="현재 상태"><span class="state fix">보완</span></td></tr>
+        <tr><th scope="row">민원 처리 완료</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">담당자가 처리 결과를 남기고 완료로 변경, 신고자가 확인</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">시설물별 QR 신고</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">시설물마다 QR을 만들고, QR·관리코드·주소를 담은 안내지를 인쇄해 현장에 부착</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">보고서류 자동 작성</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">회사별 양식을 저장해 두면 고른 사진이 양식에 맞게 들어간 파일로 내려받기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">초보자 매뉴얼</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">역할별로 처음 쓰는 순서를 그림과 함께 안내</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">AI 자동 판독</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">작업사진 속 시설물 상태를 학습해 균열·파손 같은 문제를 판독하고, 기준을 통과한 사진은 자동으로 승인</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">현재 상태는 개량공사.html의 코드 기준입니다. ‘시험 중’은 별도 시험 화면이 있고, 개량공사.html에는 아직 없습니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">7</span>참고 사이트</h2>
+    <table class="">
+      <thead><tr><th scope="col">사이트</th><th scope="col">참고할 점</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">라이브아이<small>liveeye.kr</small></th><td data-label="참고할 점">지도와 등록 기록을 함께 보는 화면</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">8</span>이렇게 흘러갑니다</h2>
+    <table class="flow">
+      <thead><tr><th scope="col">흐름</th><th scope="col">순서</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">작업</th><td data-label="순서">사진 업로드·끝난 지점 기록 <i>→</i> 승인자 확인 <i>→</i> 승인 <i>→</i> 현황·공종율 반영 <i>→</i> 보고서류 내려받기</td></tr>
+        <tr><th scope="row">구간 종료</th><td data-label="순서">지도에서 끝난 지점 찍기 <i>→</i> 거리 확인 <i>→</i> 작업일·기록자·중단 이유 저장 <i>→</i> 다음 작업은 그 지점부터</td></tr>
+        <tr><th scope="row">QR 신고</th><td data-label="순서">카메라로 스캔 <i>→</i> 점검이력과 사진 2장 <i>→</i> “이 위치 맞음” 버튼 <i>→</i> 민원 내용 입력</td></tr>
+        <tr><th scope="row">민원 처리</th><td data-label="순서">접수 <i>→</i> 담당자 확인 <i>→</i> 현장 처리 <i>→</i> 처리 완료 안내</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">9</span>만드는 순서</h2>
+    <table class="order">
+      <thead><tr><th scope="col">순서</th><th scope="col">할 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td data-label="할 일"><b>구간 중간 종료 기록</b>과 중단 위치 임시 표시: 시험 후 개량공사.html에 반영</td></tr>
+        <tr><th scope="row">2</th><td data-label="할 일"><b>함께 쓰는 저장소와 로그인</b>: 지금은 자료가 각자의 브라우저에만 저장되어, 이것이 있어야 서로 볼 수 있음</td></tr>
+        <tr><th scope="row">3</th><td data-label="할 일"><b>민원 신고 접수와 처리 완료</b>, 상세검색 보완</td></tr>
+        <tr><th scope="row">4</th><td data-label="할 일"><b>시설물별 QR 신고</b>, 보고서류 자동 작성, 초보자 매뉴얼, AI 자동 판독</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">10</span>먼저 정할 것</h2>
+    <table class="">
+      <thead><tr><th scope="col">항목</th><th scope="col">정할 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개인정보</th><td data-label="정할 내용">사진 속 얼굴·차량번호와 신고자 연락처를 어떻게 가릴지</td></tr>
+        <tr><th scope="row">민원 담당</th><td data-label="정할 내용">공공기관과 시공업체 중 누가 접수하고 완료할지</td></tr>
+        <tr><th scope="row">사이트 주소</th><td data-label="정할 내용">QR 안내지를 인쇄하기 전에 확정</td></tr>
+        <tr><th scope="row">보고 양식</th><td data-label="정할 내용">회사별 파일 형식(한글·엑셀 등)</td></tr>
+        <tr><th scope="row">자동 승인 기준</th><td data-label="정할 내용">AI가 어떤 항목을 확인하고 승인할지</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+</main>
+</body>
+</html>

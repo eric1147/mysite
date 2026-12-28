@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골댕이 라떼 기획서</title>
+<style>
+  @page { size:A4; margin:12mm 14mm; }
+  :root { --ink:#2b2119; --sub:#6b5b4d; --line:#e2d8cc; --brand:#7a4a1e; --soft:#f8f1e7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#ece6de; color:var(--ink); font:15px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere; -webkit-text-size-adjust:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { max-width:920px; margin:32px auto; background:#fff; }
+  header { padding:44px 52px 36px; background:var(--brand); color:#fff; }
+  .label { display:inline-block; padding:3px 12px; border:1px solid rgba(255,255,255,.65); border-radius:4px; font-size:13px; font-weight:700; }
+  .name { margin:18px 0 0; font-size:44px; font-weight:800; line-height:1.15; }
+  .name small { margin-left:12px; font-size:18px; font-weight:500; opacity:.85; }
+  h1 { margin:12px 0 0; font-size:20px; font-weight:600; line-height:1.5; text-wrap:balance; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 28px; margin:24px 0 0; font-size:14px; }
+  .meta div { display:flex; gap:8px; }
+  .meta dt { opacity:.8; }
+  .meta dd { margin:0; font-weight:700; }
+  .body { padding:40px 52px 52px; display:grid; gap:40px; }
+  .body > section { min-width:0; }
+  h2 { display:flex; align-items:center; gap:10px; margin:0 0 12px; font-size:19px; line-height:1.35; color:var(--brand); }
+  .no { flex:none; min-width:28px; height:28px; padding:0 6px; border-radius:6px; background:var(--brand); color:#fff; font-size:15px; line-height:28px; text-align:center; }
+  p { margin:0; }
+  p + p { margin-top:8px; }
+  table { width:100%; border-collapse:collapse; border-top:2px solid var(--brand); }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  thead th { background:var(--soft); font-size:13px; white-space:nowrap; }
+  tbody th { width:172px; font-weight:700; }
+  tbody th small { display:block; font-weight:400; color:var(--sub); }
+  .order tbody th { width:64px; }
+  .tag, .state { display:inline-block; white-space:nowrap; font-size:13px; font-weight:700; }
+  .tag { padding:1px 10px; border-radius:4px; }
+  .must { background:var(--brand); color:#fff; }
+  .later { background:#fff; color:var(--sub); box-shadow:inset 0 0 0 1px #bba993; }
+  .new { color:#a8480b; } .fix { color:#7a6200; } .ok { color:#20704a; }
+  .flow i { font-style:normal; color:var(--brand); font-weight:700; }
+  .note { margin-top:10px; font-size:13px; color:var(--sub); }
+  @media screen and (max-width:680px) {
+    .page { margin:0; }
+    header { padding:28px 20px 26px; }
+    .name { font-size:36px; }
+    .name small { font-size:16px; }
+    h1 { font-size:18px; }
+    .body { padding:28px 20px 40px; gap:34px; }
+    table, tbody, tr, tbody th, td { display:block; width:auto; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tr { padding:12px 0; border-bottom:1px solid var(--line); }
+    tbody th, .order tbody th { width:auto; padding:0 0 4px; border:0; font-size:16px; }
+    tbody th small { display:inline; margin-left:6px; }
+    td { padding:2px 0; border:0; }
+    .who td, .feat td { display:grid; grid-template-columns:5.2em minmax(0,1fr); gap:8px; }
+    .who td::before, .feat td::before { content:attr(data-label); font-size:13px; line-height:1.9; color:var(--sub); }
+    .who td { grid-template-columns:7.4em minmax(0,1fr); }
+    .feat .tag, .feat .state { justify-self:start; }
+    .order tr { display:grid; grid-template-columns:28px minmax(0,1fr); }
+  }
+  @media print {
+    body { background:#fff; font-size:12px; line-height:1.5; }
+    .page { max-width:none; margin:0; }
+    header { padding:18px 22px; } .name { margin-top:10px; font-size:30px; } h1 { font-size:16px; margin-top:6px; } .meta { margin-top:10px; font-size:12px; }
+    .body { display:block; padding:16px 0 0; } .body > section + section { margin-top:16px; }
+    th, td { padding:5px 8px; } tbody th { width:130px; }
+    tr { break-inside:avoid; } h2 { break-after:avoid; margin-bottom:6px; font-size:15px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <span class="label">기획서</span>
+    <p class="name">골댕이 라떼</p>
+    <h1>모든 반려인에게 반려동물과의 추억을 간직할 공간을 제공합니다</h1>
+    <dl class="meta"><div><dt>작성일</dt><dd>2026.12.28</dd></div><div><dt>작성자</dt><dd>이근호</dd></div></dl>
+  </header>
+  <div class="body">
+  <section>
+    <h2><span class="no">1</span>사이트 소개</h2>
+    <p>모든 반려인이 자기 반려동물의 추억 공간을 만들고, 사진과 하루, 편지를 모아 언제든 다시 꺼내 보는 사이트입니다. 지금의 라떼 페이지가 첫 번째 추억 공간이며, 여기서 써 본 기능을 바탕으로 모든 반려인에게 넓혀 갑니다.</p>
+    <p><b>공개 범위</b>: 추억 공간은 주인과 초대받은 가족만 보는 것을 기본으로 하고, 원하는 사람만 모두에게 공개합니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">2</span>기획 배경</h2>
+    <p><b>반려동물과 보낸 날들을 한곳에 모아, 언제든 다시 추억하는 사이트</b>를 만듭니다. 반려동물의 사진은 휴대폰 여기저기에 흩어지고, 그날의 이야기는 사진만으로 남지 않습니다. 라떼의 추억을 모으며 만든 화면을 다른 반려인도 자기 반려동물의 이름으로 쓸 수 있게 합니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">3</span>누가 보나</h2>
+    <table class="who">
+      <thead><tr><th scope="col">대상</th><th scope="col">고민</th><th scope="col">여기서 하는 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">반려인</th><td data-label="고민">사진과 이야기가 흩어져 다시 찾아보기 어려움</td><td data-label="여기서 하는 일">반려동물마다 추억 공간을 만들고 기록 남기기</td></tr>
+        <tr><th scope="row">반려인의 가족</th><td data-label="고민">가족이 가진 사진을 함께 모아 보고 싶음</td><td data-label="여기서 하는 일">초대를 받아 같은 추억 공간에 함께 기록</td></tr>
+        <tr><th scope="row">추억을 보러 온 사람</th><td data-label="고민">공개된 반려동물의 이야기를 보고 싶음</td><td data-label="여기서 하는 일">모두에게 공개한 추억 공간 둘러보기</td></tr>
+        <tr><th scope="row">사이트 관리자</th><td data-label="고민">여러 사람이 써도 안전하게 운영해야 함</td><td data-label="여기서 하는 일">계정과 신고된 내용을 관리</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">4</span>보여줄 것</h2>
+    <table class="">
+      <thead><tr><th scope="col">화면</th><th scope="col">보이는 것</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">첫 화면</th><td data-label="보이는 것">사이트 소개와 예시로 보는 라떼의 추억 공간, 시작하기 버튼</td></tr>
+        <tr><th scope="row">내 반려동물</th><td data-label="보이는 것">내가 등록한 반려동물들, 한 마리를 누르면 그 추억 공간으로 이동</td></tr>
+        <tr><th scope="row">추억 공간</th><td data-label="보이는 것">반려동물의 이름과 대표 사진, 한 줄 소개, 좋아하는 것</td></tr>
+        <tr><th scope="row">앨범</th><td data-label="보이는 것">사진과 동영상, 여러 장은 옆으로 넘겨 보기</td></tr>
+        <tr><th scope="row">하루 기록</th><td data-label="보이는 것">날짜별 일상과 한 주의 기록</td></tr>
+        <tr><th scope="row">추억 연대기</th><td data-label="보이는 것">처음 만난 날부터 특별한 날까지 이어 보기</td></tr>
+        <tr><th scope="row">편지</th><td data-label="보이는 것">반려동물에게 남긴 말</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">5</span>본 다음 할 일</h2>
+    <table class="">
+      <thead><tr><th scope="col">대상</th><th scope="col">할 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">처음 온 반려인</th><td data-label="할 일">가입하고 내 반려동물을 등록한 뒤 첫 사진 남기기</td></tr>
+        <tr><th scope="row">기록 중인 반려인</th><td data-label="할 일">오늘의 추억을 하나 더하고 가족 초대하기</td></tr>
+        <tr><th scope="row">추억을 보러 온 사람</th><td data-label="할 일">내 반려동물의 추억 공간도 만들기</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">6</span>핵심 기능</h2>
+    <table class="feat">
+      <thead><tr><th scope="col">기능</th><th scope="col">구분</th><th scope="col">내용</th><th scope="col">현재 상태</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">회원가입과 로그인</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">누구나 가입하고, 비밀번호를 잊으면 직접 다시 정하기</td><td data-label="현재 상태"><span class="state fix">보완</span></td></tr>
+        <tr><th scope="row">내 반려동물 등록</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">강아지·고양이 등 종류와 관계없이 여러 마리를 등록</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">반려동물별 추억 공간</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">이름·대표 사진·소개·좋아하는 것을 넣어 한 마리마다 따로 만들기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">사진 앨범</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">한 번에 최대 10장을 올리고, 찍은 날짜를 자동으로 기록</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">동영상 남기기</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">목소리와 움직임을 짧은 영상으로 보관</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">하루 기록</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">날짜별로 사진과 메모를 모으기</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">추억 연대기</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">처음 만난 날부터 특별한 날을 차례로 이어 보기</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">편지</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">반려동물에게 하고 싶은 말을 남기기</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">가족 초대</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">가족을 직접 초대해 한 추억 공간을 함께 쓰기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">공개 범위 선택</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">나만 보기, 가족만 보기, 모두 보기 중에서 고르기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">추억 보관과 되살리기</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">모든 사진과 기록을 내려받고, 실수로 지운 것은 일정 기간 안에 복구</td><td data-label="현재 상태"><span class="state fix">보완</span></td></tr>
+        <tr><th scope="row">계정 탈퇴</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">탈퇴할 때 내 사진과 기록을 모두 지우기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">신고와 숨기기</th><td data-label="구분"><span class="tag must">필수</span></td><td data-label="내용">모두에게 공개된 내용 중 문제가 있는 것을 신고하고 관리자가 처리</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">산책 기록</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">산책하는 반려동물을 위해 시간·거리·경로를 저장</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">새 사진 알림</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">가족이 사진을 올리면 휴대폰으로 알림</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">홈 화면 앱</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">휴대폰 홈 화면에 추가해 앱처럼 쓰기</td><td data-label="현재 상태"><span class="state ok">있음</span></td></tr>
+        <tr><th scope="row">추억의 날 알림</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">생일과 처음 만난 날에 지난 추억을 다시 보여 주기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+        <tr><th scope="row">한마디 남기기</th><td data-label="구분"><span class="tag later">나중에</span></td><td data-label="내용">공개된 추억 공간에 응원과 위로의 말을 남기기</td><td data-label="현재 상태"><span class="state new">새로 만들기</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">현재 상태는 2026.12.28의 라떼 페이지(pet.html) 코드 기준입니다. ‘있음’도 지금은 라떼 한 마리에 맞춰져 있어, 추억 공간을 나눌 때 함께 고쳐야 합니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">7</span>이렇게 흘러갑니다</h2>
+    <table class="flow">
+      <thead><tr><th scope="col">흐름</th><th scope="col">순서</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">처음 시작</th><td data-label="순서">라떼의 추억 공간 둘러보기 <i>→</i> 회원가입 <i>→</i> 반려동물 등록 <i>→</i> 첫 사진 남기기</td></tr>
+        <tr><th scope="row">추억 남기기</th><td data-label="순서">반려동물 고르기 <i>→</i> 사진·동영상 고르기 <i>→</i> 날짜 확인 <i>→</i> 이야기 적고 등록 <i>→</i> 앨범과 연대기에 표시</td></tr>
+        <tr><th scope="row">함께 쓰기</th><td data-label="순서">가족에게 초대 보내기 <i>→</i> 가족이 가입 <i>→</i> 같은 추억 공간에 기록</td></tr>
+        <tr><th scope="row">공개하기</th><td data-label="순서">공개 범위 고르기 <i>→</i> 모두 보기 선택 <i>→</i> 다른 사람이 둘러보기</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">8</span>만드는 순서</h2>
+    <table class="order">
+      <thead><tr><th scope="col">순서</th><th scope="col">할 일</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td data-label="할 일"><b>반려동물별 추억 공간 나누기</b>: 지금은 라떼 한 마리에 맞춰져 있어, 가장 먼저 바꿔야 함</td></tr>
+        <tr><th scope="row">2</th><td data-label="할 일"><b>회원가입과 내 반려동물 등록</b>, 가족 초대</td></tr>
+        <tr><th scope="row">3</th><td data-label="할 일"><b>안심하고 맡기는 기능</b>: 공개 범위 선택, 추억 보관과 되살리기, 계정 탈퇴, 신고와 숨기기</td></tr>
+        <tr><th scope="row">4</th><td data-label="할 일"><b>동영상 남기기</b>, 첫 화면 만들기</td></tr>
+        <tr><th scope="row">5</th><td data-label="할 일"><b>아는 반려인 몇 명과 먼저 써 보기</b>: 불편한 점을 고친 뒤 모두에게 열기</td></tr>
+        <tr><th scope="row">6</th><td data-label="할 일"><b>나중에 할 기능</b>: 산책 기록, 알림, 홈 화면 앱, 한마디 남기기를 모든 반려인용으로 넓히기</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">9</span>먼저 정할 것</h2>
+    <table class="">
+      <thead><tr><th scope="col">항목</th><th scope="col">정할 내용</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">사이트 이름</th><td data-label="정할 내용">모든 반려인에게 열 때도 ‘골댕이 라떼’를 그대로 쓸지, 새 이름을 만들지</td></tr>
+        <tr><th scope="row">떠나보낸 반려동물</th><td data-label="정할 내용">추모를 위한 화면이나 문구를 따로 둘지</td></tr>
+        <tr><th scope="row">개인정보</th><td data-label="정할 내용">사진 속 사람 얼굴과 산책 경로에 드러나는 집 위치를 어떻게 가릴지</td></tr>
+        <tr><th scope="row">저장 공간과 비용</th><td data-label="정할 내용">한 사람이 올릴 수 있는 용량과, 늘어나는 비용을 어떻게 할지</td></tr>
+        <tr><th scope="row">라떼의 기존 기록</th><td data-label="정할 내용">지금 가족이 쓰는 기록을 새 사이트로 어떻게 옮길지</td></tr>
+        <tr><th scope="row">참고 사이트</th><td data-label="정할 내용">닮고 싶은 사이트나 앱</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+</main>
+</body>
+</html>
